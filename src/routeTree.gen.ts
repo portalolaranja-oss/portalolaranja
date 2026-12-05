@@ -10,66 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClimaRouteImport } from './routes/clima'
 import { Route as PesquisaRouteImport } from './routes/pesquisa'
-import { Route as NoticiaSlugRouteImport } from './routes/noticia/$slug'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminSectionRouteImport } from './routes/admin/$section'
+import { Route as AdminClimaRouteImport } from './routes/admin/clima'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminRedesRouteImport } from './routes/admin/redes'
+import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
 import { Route as CategoriasIndexRouteImport } from './routes/categorias/index'
 import { Route as CategoriasNameRouteImport } from './routes/categorias/$name'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminLoginRouteImport } from './routes/admin/login'
-import { Route as AdminSectionRouteImport } from './routes/admin/$section'
-import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
-import { Route as AdminRedesRouteImport } from './routes/admin/redes'
-import { Route as ClimaRouteImport } from './routes/clima'
-import { Route as AdminClimaRouteImport } from './routes/admin/clima'
+import { Route as NoticiaSlugRouteImport } from './routes/noticia/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PesquisaRoute = PesquisaRouteImport.update({
-  id: '/pesquisa',
-  path: '/pesquisa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NoticiaSlugRoute = NoticiaSlugRouteImport.update({
-  id: '/noticia/$slug',
-  path: '/noticia/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriasIndexRoute = CategoriasIndexRouteImport.update({
-  id: '/categorias/',
-  path: '/categorias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriasNameRoute = CategoriasNameRouteImport.update({
-  id: '/categorias/$name',
-  path: '/categorias/$name',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminSectionRoute = AdminSectionRouteImport.update({
-  id: '/admin/$section',
-  path: '/admin/$section',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminTemplatesRoute = AdminTemplatesRouteImport.update({
-  id: '/admin/templates',
-  path: '/admin/templates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRedesRoute = AdminRedesRouteImport.update({
-  id: '/admin/redes',
-  path: '/admin/redes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClimaRoute = ClimaRouteImport.update({
@@ -77,76 +32,158 @@ const ClimaRoute = ClimaRouteImport.update({
   path: '/clima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PesquisaRoute = PesquisaRouteImport.update({
+  id: '/pesquisa',
+  path: '/pesquisa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSectionRoute = AdminSectionRouteImport.update({
+  id: '/admin/$section',
+  path: '/admin/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminClimaRoute = AdminClimaRouteImport.update({
   id: '/admin/clima',
   path: '/admin/clima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRedesRoute = AdminRedesRouteImport.update({
+  id: '/admin/redes',
+  path: '/admin/redes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTemplatesRoute = AdminTemplatesRouteImport.update({
+  id: '/admin/templates',
+  path: '/admin/templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasIndexRoute = CategoriasIndexRouteImport.update({
+  id: '/categorias/',
+  path: '/categorias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasNameRoute = CategoriasNameRouteImport.update({
+  id: '/categorias/$name',
+  path: '/categorias/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiaSlugRoute = NoticiaSlugRouteImport.update({
+  id: '/noticia/$slug',
+  path: '/noticia/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/pesquisa': typeof PesquisaRoute
-  '/noticia/$slug': typeof NoticiaSlugRoute
-  '/categorias/': typeof CategoriasIndexRoute
-  '/categorias/$name': typeof CategoriasNameRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/$section': typeof AdminSectionRoute
-  '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/redes': typeof AdminRedesRoute
   '/clima': typeof ClimaRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/redes': typeof AdminRedesRoute
+  '/admin/templates': typeof AdminTemplatesRoute
+  '/categorias/$name': typeof CategoriasNameRoute
+  '/noticia/$slug': typeof NoticiaSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/categorias/': typeof CategoriasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/pesquisa': typeof PesquisaRoute
-  '/noticia/$slug': typeof NoticiaSlugRoute
-  '/categorias/': typeof CategoriasIndexRoute
-  '/categorias/$name': typeof CategoriasNameRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/$section': typeof AdminSectionRoute
-  '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/redes': typeof AdminRedesRoute
   '/clima': typeof ClimaRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/redes': typeof AdminRedesRoute
+  '/admin/templates': typeof AdminTemplatesRoute
+  '/categorias/$name': typeof CategoriasNameRoute
+  '/noticia/$slug': typeof NoticiaSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/categorias': typeof CategoriasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/pesquisa': typeof PesquisaRoute
-  '/noticia/$slug': typeof NoticiaSlugRoute
-  '/categorias/': typeof CategoriasIndexRoute
-  '/categorias/$name': typeof CategoriasNameRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/$section': typeof AdminSectionRoute
-  '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/redes': typeof AdminRedesRoute
   '/clima': typeof ClimaRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/redes': typeof AdminRedesRoute
+  '/admin/templates': typeof AdminTemplatesRoute
+  '/categorias/$name': typeof CategoriasNameRoute
+  '/noticia/$slug': typeof NoticiaSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/categorias/': typeof CategoriasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pesquisa' | '/noticia/$slug' | '/categorias/' | '/categorias/$name' | '/admin/' | '/admin/login' | '/admin/$section' | '/admin/templates' | '/admin/redes' | '/clima' | '/admin/clima'
+  fullPaths:
+    | '/'
+    | '/clima'
+    | '/pesquisa'
+    | '/admin/$section'
+    | '/admin/clima'
+    | '/admin/login'
+    | '/admin/redes'
+    | '/admin/templates'
+    | '/categorias/$name'
+    | '/noticia/$slug'
+    | '/admin/'
+    | '/categorias/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pesquisa' | '/noticia/$slug' | '/categorias/' | '/categorias/$name' | '/admin/' | '/admin/login' | '/admin/$section' | '/admin/templates' | '/admin/redes' | '/clima' | '/admin/clima'
-  id: '__root__' | '/' | '/pesquisa' | '/noticia/$slug' | '/categorias/' | '/categorias/$name' | '/admin/' | '/admin/login' | '/admin/$section' | '/admin/templates' | '/admin/redes' | '/clima' | '/admin/clima'
+  to:
+    | '/'
+    | '/clima'
+    | '/pesquisa'
+    | '/admin/$section'
+    | '/admin/clima'
+    | '/admin/login'
+    | '/admin/redes'
+    | '/admin/templates'
+    | '/categorias/$name'
+    | '/noticia/$slug'
+    | '/admin'
+    | '/categorias'
+  id:
+    | '__root__'
+    | '/'
+    | '/clima'
+    | '/pesquisa'
+    | '/admin/$section'
+    | '/admin/clima'
+    | '/admin/login'
+    | '/admin/redes'
+    | '/admin/templates'
+    | '/categorias/$name'
+    | '/noticia/$slug'
+    | '/admin/'
+    | '/categorias/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  PesquisaRoute: typeof PesquisaRoute
-  NoticiaSlugRoute: typeof NoticiaSlugRoute
-  CategoriasIndexRoute: typeof CategoriasIndexRoute
-  CategoriasNameRoute: typeof CategoriasNameRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-  AdminLoginRoute: typeof AdminLoginRoute
-  AdminSectionRoute: typeof AdminSectionRoute
-  AdminTemplatesRoute: typeof AdminTemplatesRoute
-  AdminRedesRoute: typeof AdminRedesRoute
   ClimaRoute: typeof ClimaRoute
+  PesquisaRoute: typeof PesquisaRoute
+  AdminSectionRoute: typeof AdminSectionRoute
   AdminClimaRoute: typeof AdminClimaRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminRedesRoute: typeof AdminRedesRoute
+  AdminTemplatesRoute: typeof AdminTemplatesRoute
+  CategoriasNameRoute: typeof CategoriasNameRoute
+  NoticiaSlugRoute: typeof NoticiaSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  CategoriasIndexRoute: typeof CategoriasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -158,6 +195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clima': {
+      id: '/clima'
+      path: '/clima'
+      fullPath: '/clima'
+      preLoaderRoute: typeof ClimaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pesquisa': {
       id: '/pesquisa'
       path: '/pesquisa'
@@ -165,11 +209,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PesquisaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/noticia/$slug': {
-      id: '/noticia/$slug'
-      path: '/noticia/$slug'
-      fullPath: '/noticia/$slug'
-      preLoaderRoute: typeof NoticiaSlugRouteImport
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/$section': {
+      id: '/admin/$section'
+      path: '/admin/$section'
+      fullPath: '/admin/$section'
+      preLoaderRoute: typeof AdminSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/clima': {
+      id: '/admin/clima'
+      path: '/admin/clima'
+      fullPath: '/admin/clima'
+      preLoaderRoute: typeof AdminClimaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/redes': {
+      id: '/admin/redes'
+      path: '/admin/redes'
+      fullPath: '/admin/redes'
+      preLoaderRoute: typeof AdminRedesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/templates': {
+      id: '/admin/templates'
+      path: '/admin/templates'
+      fullPath: '/admin/templates'
+      preLoaderRoute: typeof AdminTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorias/': {
@@ -186,53 +265,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriasNameRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/$section': {
-      id: '/admin/$section'
-      path: '/admin/$section'
-      fullPath: '/admin/$section'
-      preLoaderRoute: typeof AdminSectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/templates': {
-      id: '/admin/templates'
-      path: '/admin/templates'
-      fullPath: '/admin/templates'
-      preLoaderRoute: typeof AdminTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/redes': {
-      id: '/admin/redes'
-      path: '/admin/redes'
-      fullPath: '/admin/redes'
-      preLoaderRoute: typeof AdminRedesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clima': {
-      id: '/clima'
-      path: '/clima'
-      fullPath: '/clima'
-      preLoaderRoute: typeof ClimaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/clima': {
-      id: '/admin/clima'
-      path: '/admin/clima'
-      fullPath: '/admin/clima'
-      preLoaderRoute: typeof AdminClimaRouteImport
+    '/noticia/$slug': {
+      id: '/noticia/$slug'
+      path: '/noticia/$slug'
+      fullPath: '/noticia/$slug'
+      preLoaderRoute: typeof NoticiaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -240,17 +277,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  PesquisaRoute: PesquisaRoute,
-  NoticiaSlugRoute: NoticiaSlugRoute,
-  CategoriasIndexRoute: CategoriasIndexRoute,
-  CategoriasNameRoute: CategoriasNameRoute,
-  AdminIndexRoute: AdminIndexRoute,
-  AdminLoginRoute: AdminLoginRoute,
-  AdminSectionRoute: AdminSectionRoute,
-  AdminTemplatesRoute: AdminTemplatesRoute,
-  AdminRedesRoute: AdminRedesRoute,
   ClimaRoute: ClimaRoute,
+  PesquisaRoute: PesquisaRoute,
+  AdminSectionRoute: AdminSectionRoute,
   AdminClimaRoute: AdminClimaRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminRedesRoute: AdminRedesRoute,
+  AdminTemplatesRoute: AdminTemplatesRoute,
+  CategoriasNameRoute: CategoriasNameRoute,
+  NoticiaSlugRoute: NoticiaSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  CategoriasIndexRoute: CategoriasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

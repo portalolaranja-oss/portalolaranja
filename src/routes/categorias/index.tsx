@@ -4,7 +4,7 @@ import { BrandPage } from "@/components/portal/BrandPage";
 import { AdBanner } from "@/components/portal/AdBanner";
 import { demoArticles } from "@/data/demo";
 
-export const Route = createFileRoute("/categorias")({
+export const Route = createFileRoute("/categorias/")({
   head: () => ({
     meta: [
       { title: "Categorias — Portal O Laranja" },
