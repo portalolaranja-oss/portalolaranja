@@ -13,7 +13,7 @@ import { CategoryTag } from "@/components/portal/NewsCard";
 import { articleLink, categoryPath } from "@/lib/links";
 
 export function SearchPage() {
-  const search = useSearch({ from: "/pesquisa" }) as { q?: string; categoria?: string };
+  const search = useSearch({ from: "/pesquisa" });
   const [q, setQ] = useState(search.q ?? "");
   const [categoria, setCategoria] = useState(search.categoria ?? "");
   const [submitted, setSubmitted] = useState<{ q: string; categoria: string }>({ q: search.q ?? "", categoria: search.categoria ?? "" });
@@ -95,7 +95,7 @@ export function SearchPage() {
         <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-10 text-center shadow-card">
           <Search className="mx-auto h-10 w-10 text-muted-foreground" />
           <h2 className="mt-4 text-xl font-extrabold">Nada encontrado</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Tente outros termos ou navegue pelas <Link to="/categorias/nova-iguacu" className="font-semibold text-primary hover:underline">categorias</Link>.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Tente outros termos ou navegue pelas <Link to="/categorias/$name" params={{ name: "nova-iguacu" }} className="font-semibold text-primary hover:underline">categorias</Link>.</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

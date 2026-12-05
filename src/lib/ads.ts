@@ -108,8 +108,9 @@ export function addAd(ad: Omit<Ad, "id" | "impressions" | "clicks" | "createdAt"
 export function updateAd(id: string, patch: Partial<Ad>): boolean {
   const ads = getConfiguredAds();
   const idx = ads.findIndex((a) => a.id === id);
-  if (idx < 0) return false;
-  ads[idx] = { ...ads[idx], ...patch, updatedAt: nowIso() };
+  const ad = ads[idx];
+  if (!ad) return false;
+  ads[idx] = { ...ad, ...patch, updatedAt: nowIso() };
   saveAds(ads);
   return true;
 }
@@ -125,8 +126,9 @@ export function removeAd(id: string): boolean {
 export function toggleAd(id: string): boolean {
   const ads = getConfiguredAds();
   const idx = ads.findIndex((a) => a.id === id);
-  if (idx < 0) return false;
-  ads[idx] = { ...ads[idx], active: !ads[idx].active, updatedAt: nowIso() };
+  const ad = ads[idx];
+  if (!ad) return false;
+  ads[idx] = { ...ad, active: !ad.active, updatedAt: nowIso() };
   saveAds(ads);
   return true;
 }
@@ -174,8 +176,9 @@ export function recordImpression(adId: string): void {
   // incrementa no objeto do anúncio também
   const ads = getConfiguredAds();
   const idx = ads.findIndex((a) => a.id === adId);
-  if (idx >= 0) {
-    ads[idx] = { ...ads[idx], impressions: (ads[idx].impressions ?? 0) + 1, updatedAt: nowIso() };
+  const ad = ads[idx];
+  if (ad) {
+    ads[idx] = { ...ad, impressions: (ad.impressions ?? 0) + 1, updatedAt: nowIso() };
     saveAds(ads);
   }
 }
@@ -184,8 +187,9 @@ export function recordClick(adId: string): void {
   recordAdEvent(adId, "click");
   const ads = getConfiguredAds();
   const idx = ads.findIndex((a) => a.id === adId);
-  if (idx >= 0) {
-    ads[idx] = { ...ads[idx], clicks: (ads[idx].clicks ?? 0) + 1, updatedAt: nowIso() };
+  const ad = ads[idx];
+  if (ad) {
+    ads[idx] = { ...ad, clicks: (ad.clicks ?? 0) + 1, updatedAt: nowIso() };
     saveAds(ads);
   }
 }

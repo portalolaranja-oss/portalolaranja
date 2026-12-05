@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Newspaper, FileEdit, Plus, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function AdminLayout({
   current: string;
   title: string;
   description?: string;
-  children: React.ReactNode; // eslint-disable-line @typescript-eslint/no-explicit-any
+  children: ReactNode;
 }) {
   const navigate = useNavigate();
   const [session, setSession] = useState<AdminSession | null>(null);
@@ -59,21 +59,21 @@ export function AdminLayout({
             {description && <p className="truncate text-xs text-muted-foreground md:text-sm">{description}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/admin/criar" asChild>
-              <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" asChild>
+              <Link to="/admin/$section" params={{ section: "criar" }}>
                 <Plus className="mr-1.5 h-4 w-4" /> Criar notícia
-              </Button>
-            </Link>
-            <Link to="/admin/publicadas" asChild>
-              <Button variant="outline" size="sm">
+              </Link>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/admin/$section" params={{ section: "publicadas" }}>
                 <Newspaper className="mr-1.5 h-4 w-4" /> Publicadas
-              </Button>
-            </Link>
-            <Link to="/admin/rascunhos" asChild>
-              <Button variant="ghost" size="sm">
+              </Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/admin/$section" params={{ section: "rascunhos" }}>
                 <FileEdit className="mr-1.5 h-4 w-4" /> Rascunhos
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Button variant="ghost" size="sm" onClick={handleLogout} title="Sair">
               <LogOut className="mr-1.5 h-4 w-4" /> Sair
             </Button>

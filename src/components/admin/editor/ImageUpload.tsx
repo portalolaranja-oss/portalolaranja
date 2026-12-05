@@ -25,6 +25,7 @@ export function ImageUpload({
     try {
       if (kind === "cover") {
         const f = files[0];
+        if (!f) return;
         const { url, ok, error } = await uploadNewsImage(f, "cover");
         if (ok && url) onCover(url);
         if (error) toast.error("Falha no upload de capa", { description: error });

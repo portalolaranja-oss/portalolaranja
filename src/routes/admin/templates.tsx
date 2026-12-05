@@ -9,7 +9,13 @@ import { demoArticles, type Article } from "@/data/demo";
 
 export const Route = createFileRoute("/admin/templates")({
   head: () => ({
-    meta: [{ title: "Templates sociais — Painel O Laranja" }],
+    meta: [{ title: "Templates sociais — Painel O Laranja" },
+      { name: "description", content: "Gerencie templates no painel do Portal O Laranja." },
+      { property: "og:title", content: "Templates sociais — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie templates no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: Templates,
 });

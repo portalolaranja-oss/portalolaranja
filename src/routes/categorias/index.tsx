@@ -9,6 +9,10 @@ export const Route = createFileRoute("/categorias/")({
     meta: [
       { title: "Categorias — Portal O Laranja" },
       { name: "description", content: "Navegue pelas editorias do Portal O Laranja: Nova Iguaçu, Baixada Fluminense, Rio de Janeiro, Polícia, Política, Esportes e Entretenimento." },
+      { property: "og:title", content: "Categorias — Portal O Laranja" },
+      { property: "og:description", content: "Navegue pelas editorias do Portal O Laranja: Nova Iguaçu, Baixada Fluminense, Rio de Janeiro, Polícia, Política, Esportes e Entretenimento." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CategoriesIndex,

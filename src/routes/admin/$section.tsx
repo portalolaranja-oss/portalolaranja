@@ -8,8 +8,14 @@ import { Button } from "@/components/ui/button";
 import { takePendingArticle } from "@/lib/template-handoff";
 
 export const Route = createFileRoute("/admin/$section")({
-  head: () => ({
-    meta: [{ title: "Painel O Laranja" }],
+  head: ({ params }) => ({
+    meta: [{ title: `${params.section} — Painel O Laranja` },
+      { name: "description", content: "Gerencie as editorias e notícias no painel do Portal O Laranja." },
+      { property: "og:title", content: `${params.section} — Painel O Laranja` },
+      { property: "og:description", content: "Gerencie as editorias e notícias no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: Section,
 });
@@ -44,7 +50,7 @@ function Section() {
   const editingTitle = mode.view === "editor" ? mode.title : undefined;
 
   function openEditor(id?: string, title?: string) {
-    setMode({ view: "editor", id, title });
+    setMode({ view: "editor", ...(id ? { id } : {}), ...(title ? { title } : {}) });
   }
   function closeEditor() {
     setMode({ view: "list" });
@@ -85,7 +91,7 @@ function Section() {
         </div>
         <NewsEditor
           key={editingId ?? "novo"}
-          editId={editingId}
+          {...(editingId ? { editId: editingId } : {})}
           initialArticle={pending}
           onDone={closeEditor}
         />
@@ -118,16 +124,16 @@ function Section() {
           Esta área do painel ainda será desenvolvida. A estrutura visual e a navegação já estão prontas para receber o conteúdo e a integração futura com o Supabase.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/admin/criar" asChild>
-            <Button variant="hero" size="sm">
+          <Button variant="hero" size="sm" asChild>
+              <Link to="/admin/$section" params={{ section: "criar" }}>
               <Plus className="mr-1.5 h-4 w-4" /> Criar notícia
+            </Link>
             </Button>
-          </Link>
-          <Link to="/admin/publicadas" asChild>
-            <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" asChild>
+              <Link to="/admin/$section" params={{ section: "publicadas" }}>
               <Pencil className="mr-1.5 h-4 w-4" /> Ver publicadas
+            </Link>
             </Button>
-          </Link>
         </div>
       </div>
     </AdminLayout>

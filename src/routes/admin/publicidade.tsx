@@ -38,7 +38,13 @@ import {
 
 export const Route = createFileRoute("/admin/publicidade")({
   head: () => ({
-    meta: [{ title: "Publicidade — Painel O Laranja" }],
+    meta: [{ title: "Publicidade — Painel O Laranja" },
+      { name: "description", content: "Gerencie publicidade no painel do Portal O Laranja." },
+      { property: "og:title", content: "Publicidade — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie publicidade no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: AdsAdmin,
 });

@@ -41,6 +41,21 @@ export const adminMenu = [
   { label: "Configurações", to: "/admin/configuracoes", icon: Settings },
 ] as const;
 
+function menuDestination(path: (typeof adminMenu)[number]["to"]) {
+  switch (path) {
+    case "/admin":
+    case "/admin/templates":
+    case "/admin/publicidade":
+    case "/admin/redes":
+    case "/admin/clima":
+    case "/admin/loterias":
+    case "/admin/esportes":
+      return { to: path };
+    default:
+      return { to: "/admin/$section" as const, params: { section: path.slice("/admin/".length) } };
+  }
+}
+
 export function AdminSidebar({
   current,
   session,
@@ -99,7 +114,7 @@ export function AdminSidebar({
               return (
                 <li key={item.to}>
                   <Link
-                    to={item.to}
+                    {...menuDestination(item.to)}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(

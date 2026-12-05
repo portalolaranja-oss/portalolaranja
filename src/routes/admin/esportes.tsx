@@ -35,7 +35,13 @@ import {
 
 export const Route = createFileRoute("/admin/esportes")({
   head: () => ({
-    meta: [{ title: "Esportes — Painel O Laranja" }],
+    meta: [{ title: "Esportes — Painel O Laranja" },
+      { name: "description", content: "Gerencie esportes no painel do Portal O Laranja." },
+      { property: "og:title", content: "Esportes — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie esportes no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: SportsAdmin,
 });

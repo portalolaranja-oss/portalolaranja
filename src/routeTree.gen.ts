@@ -15,12 +15,12 @@ import { Route as PesquisaRouteImport } from './routes/pesquisa'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminSectionRouteImport } from './routes/admin/$section'
 import { Route as AdminClimaRouteImport } from './routes/admin/clima'
+import { Route as AdminEsportesRouteImport } from './routes/admin/esportes'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminLoteriasRouteImport } from './routes/admin/loterias'
+import { Route as AdminPublicidadeRouteImport } from './routes/admin/publicidade'
 import { Route as AdminRedesRouteImport } from './routes/admin/redes'
 import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
-import { Route as AdminLotteriesRouteImport } from './routes/admin/loterias'
-import { Route as AdminPublicidadeRouteImport } from './routes/admin/publicidade'
-import { Route as AdminSportsRouteImport } from './routes/admin/esportes'
 import { Route as CategoriasIndexRouteImport } from './routes/categorias/index'
 import { Route as CategoriasNameRouteImport } from './routes/categorias/$name'
 import { Route as NoticiaSlugRouteImport } from './routes/noticia/$slug'
@@ -55,14 +55,19 @@ const AdminClimaRoute = AdminClimaRouteImport.update({
   path: '/admin/clima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEsportesRoute = AdminEsportesRouteImport.update({
+  id: '/admin/esportes',
+  path: '/admin/esportes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRedesRoute = AdminRedesRouteImport.update({
-  id: '/admin/redes',
-  path: '/admin/redes',
+const AdminLoteriasRoute = AdminLoteriasRouteImport.update({
+  id: '/admin/loterias',
+  path: '/admin/loterias',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPublicidadeRoute = AdminPublicidadeRouteImport.update({
@@ -70,19 +75,14 @@ const AdminPublicidadeRoute = AdminPublicidadeRouteImport.update({
   path: '/admin/publicidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRedesRoute = AdminRedesRouteImport.update({
+  id: '/admin/redes',
+  path: '/admin/redes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTemplatesRoute = AdminTemplatesRouteImport.update({
   id: '/admin/templates',
   path: '/admin/templates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLotteriesRoute = AdminLotteriesRouteImport.update({
-  id: '/admin/loterias',
-  path: '/admin/loterias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminSportsRoute = AdminSportsRouteImport.update({
-  id: '/admin/esportes',
-  path: '/admin/esportes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriasIndexRoute = CategoriasIndexRouteImport.update({
@@ -107,12 +107,12 @@ export interface FileRoutesByFullPath {
   '/pesquisa': typeof PesquisaRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/esportes': typeof AdminEsportesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/loterias': typeof AdminLoteriasRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/loterias': typeof AdminLotteriesRoute
-  '/admin/publicidade': typeof AdminPublicidadeRoute
-  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -124,12 +124,12 @@ export interface FileRoutesByTo {
   '/pesquisa': typeof PesquisaRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/esportes': typeof AdminEsportesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/loterias': typeof AdminLoteriasRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/loterias': typeof AdminLotteriesRoute
-  '/admin/publicidade': typeof AdminPublicidadeRoute
-  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -142,12 +142,12 @@ export interface FileRoutesById {
   '/pesquisa': typeof PesquisaRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/clima': typeof AdminClimaRoute
+  '/admin/esportes': typeof AdminEsportesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/loterias': typeof AdminLoteriasRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
-  '/admin/loterias': typeof AdminLotteriesRoute
-  '/admin/publicidade': typeof AdminPublicidadeRoute
-  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -161,12 +161,12 @@ export interface FileRouteTypes {
     | '/pesquisa'
     | '/admin/$section'
     | '/admin/clima'
+    | '/admin/esportes'
     | '/admin/login'
-    | '/admin/redes'
-    | '/admin/templates'
     | '/admin/loterias'
     | '/admin/publicidade'
-    | '/admin/esportes'
+    | '/admin/redes'
+    | '/admin/templates'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin/'
@@ -178,12 +178,12 @@ export interface FileRouteTypes {
     | '/pesquisa'
     | '/admin/$section'
     | '/admin/clima'
+    | '/admin/esportes'
     | '/admin/login'
-    | '/admin/redes'
-    | '/admin/templates'
     | '/admin/loterias'
     | '/admin/publicidade'
-    | '/admin/esportes'
+    | '/admin/redes'
+    | '/admin/templates'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin'
@@ -195,12 +195,12 @@ export interface FileRouteTypes {
     | '/pesquisa'
     | '/admin/$section'
     | '/admin/clima'
+    | '/admin/esportes'
     | '/admin/login'
-    | '/admin/redes'
-    | '/admin/templates'
     | '/admin/loterias'
     | '/admin/publicidade'
-    | '/admin/esportes'
+    | '/admin/redes'
+    | '/admin/templates'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin/'
@@ -213,12 +213,12 @@ export interface RootRouteChildren {
   PesquisaRoute: typeof PesquisaRoute
   AdminSectionRoute: typeof AdminSectionRoute
   AdminClimaRoute: typeof AdminClimaRoute
+  AdminEsportesRoute: typeof AdminEsportesRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminLoteriasRoute: typeof AdminLoteriasRoute
+  AdminPublicidadeRoute: typeof AdminPublicidadeRoute
   AdminRedesRoute: typeof AdminRedesRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
-  AdminLotteriesRoute: typeof AdminLotteriesRoute
-  AdminPublicidadeRoute: typeof AdminPublicidadeRoute
-  AdminSportsRoute: typeof AdminSportsRoute
   CategoriasNameRoute: typeof CategoriasNameRoute
   NoticiaSlugRoute: typeof NoticiaSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -269,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminClimaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/esportes': {
+      id: '/admin/esportes'
+      path: '/admin/esportes'
+      fullPath: '/admin/esportes'
+      preLoaderRoute: typeof AdminEsportesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/admin/login'
@@ -276,11 +283,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/redes': {
-      id: '/admin/redes'
-      path: '/admin/redes'
-      fullPath: '/admin/redes'
-      preLoaderRoute: typeof AdminRedesRouteImport
+    '/admin/loterias': {
+      id: '/admin/loterias'
+      path: '/admin/loterias'
+      fullPath: '/admin/loterias'
+      preLoaderRoute: typeof AdminLoteriasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/publicidade': {
@@ -290,25 +297,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPublicidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/redes': {
+      id: '/admin/redes'
+      path: '/admin/redes'
+      fullPath: '/admin/redes'
+      preLoaderRoute: typeof AdminRedesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/templates': {
       id: '/admin/templates'
       path: '/admin/templates'
       fullPath: '/admin/templates'
       preLoaderRoute: typeof AdminTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/loterias': {
-      id: '/admin/loterias'
-      path: '/admin/loterias'
-      fullPath: '/admin/loterias'
-      preLoaderRoute: typeof AdminLotteriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/esportes': {
-      id: '/admin/esportes'
-      path: '/admin/esportes'
-      fullPath: '/admin/esportes'
-      preLoaderRoute: typeof AdminSportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorias/': {
@@ -341,12 +341,12 @@ const rootRouteChildren: RootRouteChildren = {
   PesquisaRoute: PesquisaRoute,
   AdminSectionRoute: AdminSectionRoute,
   AdminClimaRoute: AdminClimaRoute,
+  AdminEsportesRoute: AdminEsportesRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminLoteriasRoute: AdminLoteriasRoute,
+  AdminPublicidadeRoute: AdminPublicidadeRoute,
   AdminRedesRoute: AdminRedesRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
-  AdminLotteriesRoute: AdminLotteriesRoute,
-  AdminPublicidadeRoute: AdminPublicidadeRoute,
-  AdminSportsRoute: AdminSportsRoute,
   CategoriasNameRoute: CategoriasNameRoute,
   NoticiaSlugRoute: NoticiaSlugRoute,
   AdminIndexRoute: AdminIndexRoute,

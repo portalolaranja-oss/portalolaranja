@@ -186,6 +186,7 @@ function slugTag(value: string): string {
 
 function dataUrlToBlob(dataUrl: string): Blob {
   const base64 = dataUrl.split(",")[1];
+  if (!base64) throw new Error("Imagem inválida.");
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
@@ -351,8 +352,9 @@ export function createManualMetaPost(input: {
 export function updateMetaPostStatus(id: string, patch: Partial<MetaPostRecord>): MetaPostRecord[] {
   const posts = loadPosts();
   const idx = posts.findIndex((p) => p.id === id);
-  if (idx < 0) return posts;
-  posts[idx] = { ...posts[idx], ...patch };
+  const post = posts[idx];
+  if (!post) return posts;
+  posts[idx] = { ...post, ...patch };
   savePosts(posts);
   return posts;
 }

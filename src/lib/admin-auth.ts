@@ -75,8 +75,8 @@ function localSignOut(): void {
 
 function fromSupabaseUser(user: { email?: string; user_metadata?: Record<string, unknown> }): AdminSession {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
-  const role = (meta.role as AdminRole) ?? "admin";
-  const name = (meta.name as string) || user.email?.split("@")[0] || "Admin";
+  const role = (meta["role"] as AdminRole) ?? "admin";
+  const name = (meta["name"] as string) || user.email?.split("@")[0] || "Admin";
   return {
     email: user.email ?? "",
     name,

@@ -168,7 +168,7 @@ async function fetchClimatempo(): Promise<WeatherData> {
   if (fcRes.ok && Array.isArray(fcJson.data) && fcJson.data.length) {
     now.forecast = fcJson.data.slice(0, 5).map((d: { day?: string; tmax?: number; tmin?: number; c?: { text?: string; code?: string | number } }, i: number) => ({
       date: d.day ?? "",
-      label: i === 0 ? "Hoje" : weekdayLabel(new Date(d.day)),
+      label: i === 0 ? "Hoje" : weekdayLabel(new Date(d.day ?? "")),
       high: Math.round(Number(d.tmax) || 0),
       low: Math.round(Number(d.tmin) || 0),
       condition: d.c?.text ?? "—",
@@ -192,7 +192,7 @@ async function fetchOpenMeteo(): Promise<WeatherData> {
   if (!res.ok || !json.current) throw new Error("Open-Meteo indisponível");
 
   const cur = json.current as Record<string, number>;
-  const code = openMeteoCondition(Number(cur.weather_code));
+  const code = openMeteoCondition(Number(cur["weather_code"]));
   const daily = json.daily ?? { time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [] };
 
   const forecast: WeatherDay[] = (daily.time as string[]).slice(0, 5).map((date, i) => {
@@ -212,13 +212,13 @@ async function fetchOpenMeteo(): Promise<WeatherData> {
     provider: "open-meteo",
     updatedAt: new Date().toISOString(),
     current: {
-      temperature: Math.round(Number(cur.temperature_2m) || 0),
-      feelsLike: Math.round(Number(cur.apparent_temperature) || 0),
+      temperature: Math.round(Number(cur["temperature_2m"]) || 0),
+      feelsLike: Math.round(Number(cur["apparent_temperature"]) || 0),
       condition: code.condition,
       code: code.key,
-      humidity: Math.round(Number(cur.relative_humidity_2m) || 0),
-      wind: Math.round(Number(cur.wind_speed_10m) || 0),
-      windDir: windCardinal(Number(cur.wind_direction_10m)),
+      humidity: Math.round(Number(cur["relative_humidity_2m"]) || 0),
+      wind: Math.round(Number(cur["wind_speed_10m"]) || 0),
+      windDir: windCardinal(Number(cur["wind_direction_10m"])),
     },
     forecast,
   };

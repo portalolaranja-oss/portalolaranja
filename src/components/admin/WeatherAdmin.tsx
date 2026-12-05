@@ -57,7 +57,7 @@ export function WeatherAdminRoute() {
   async function saveConfig() {
     setSaving(true);
     try {
-      const result = await saveWeatherConfig({ provider, climatempoKey: provider === "climatempo" ? climatempoKey : "" });
+      const result = await saveWeatherConfig({ data: { provider, climatempoKey: provider === "climatempo" ? climatempoKey : "" } });
       toast.success("Configuração do clima salva no backend.", {
         description: result.configured
           ? `Fonte ativa: ${result.provider === "climatempo" ? "Climatempo (chave configurada)" : "Open-Meteo (dados reais, sem chave)"}.`
@@ -65,7 +65,7 @@ export function WeatherAdminRoute() {
       });
       if (result.provider === "climatempo" && climatempoKey) {
         // Aplica a chave para o ciclo atual (em produção, via build/ambiente).
-        (import.meta as unknown as { env: Record<string, string> }).env.VITE_CLIMATEMPO_API_KEY = climatempoKey;
+        (import.meta as unknown as { env: Record<string, string> }).env["VITE_CLIMATEMPO_API_KEY"] = climatempoKey;
       }
       void load(true);
     } catch (e) {

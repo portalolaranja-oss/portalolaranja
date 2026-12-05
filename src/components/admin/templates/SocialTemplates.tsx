@@ -64,7 +64,7 @@ export function SocialTemplatesPanel({
   // Campos editáveis (inicial: o que veio da notícia)
   const [title, setTitle] = useState(initialArticle?.title ?? "");
   const [subtitle, setSubtitle] = useState(initialArticle?.subtitle ?? initialArticle?.excerpt ?? "");
-  const [category, setCategory] = useState<string>(initialArticle?.category ?? CATEGORY_OPTIONS[0]);
+  const [category, setCategory] = useState<string>(initialArticle?.category ?? (CATEGORY_OPTIONS[0] ?? "Nova Iguaçu"));
   const [image, setImage] = useState(initialArticle?.image ?? "");
   const [align, setAlign] = useState<"top" | "middle" | "bottom">("bottom");
   const [format, setFormat] = useState<SocialFormatKey>("ig-feed");
@@ -81,7 +81,7 @@ export function SocialTemplatesPanel({
     if (!initialArticle) return;
     setTitle(initialArticle.title || "");
     setSubtitle(initialArticle.subtitle || initialArticle.excerpt || "");
-    setCategory(initialArticle.category || CATEGORY_OPTIONS[0]);
+    setCategory(initialArticle.category || (CATEGORY_OPTIONS[0] ?? "Nova Iguaçu"));
     setImage(initialArticle.image || "");
     setSelectedArticle(initialArticle);
     setSelectedId(initialArticle.id);
@@ -119,7 +119,7 @@ export function SocialTemplatesPanel({
     setSelectedId(item.id);
     setTitle(item.title || "");
     setSubtitle(local?.excerpt || "");
-    setCategory(item.category || CATEGORY_OPTIONS[0]);
+    setCategory(item.category || (CATEGORY_OPTIONS[0] ?? "Nova Iguaçu"));
     setImage(local?.image || "");
     setArts(null);
     setSavedUrl("");
@@ -197,7 +197,7 @@ export function SocialTemplatesPanel({
   function openInEditor() {
     if (!selectedArticle) return;
     setPendingArticle(selectedArticle);
-    navigate({ to: "/admin/criar" });
+    navigate({ to: "/admin/$section", params: { section: "criar" } });
   }
 
   // Filtra as artes pela combinação de formato + modelo escolhida.
@@ -217,7 +217,7 @@ export function SocialTemplatesPanel({
                 1 · Notícia
               </h3>
               {newsList && newsList.length > 0 && (
-                <Button variant="ghost" size="sm" onClick={() => loadArticle(newsList[0])}>
+                <Button variant="ghost" size="sm" onClick={() => { const first = newsList[0]; if (first) loadArticle(first); }}>
                   Recarregar
                 </Button>
               )}
@@ -520,6 +520,7 @@ export function SocialTemplatesPanel({
 
 function dataUrlToBlob(dataUrl: string): Blob {
   const base64 = dataUrl.split(",")[1];
+  if (!base64) throw new Error("Imagem gerada inválida.");
   const byteString = atob(base64);
   const ab = new Uint8Array(byteString.length);
   for (let i = 0; i < byteString.length; i++) ab[i] = byteString.charCodeAt(i);

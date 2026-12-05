@@ -85,10 +85,10 @@ export function MetaSocialRoute() {
   const [posts, setPosts] = useState<MetaPostRecord[]>(() => getMetaPosts());
   const [connections, setConnections] = useState(() => getMetaConnections());
   const [platform, setPlatform] = useState<MetaPlatform>("instagram");
-  const [appId, setAppId] = useState(() => (import.meta.env.VITE_META_APP_ID ?? "").trim());
-  const [appSecret, setAppSecret] = useState(() => (import.meta.env.VITE_META_APP_SECRET ?? "").trim());
-  const [instagramPageId, setInstagramPageId] = useState(() => (import.meta.env.VITE_META_INSTAGRAM_PAGE_ID ?? "").trim());
-  const [facebookPageId, setFacebookPageId] = useState(() => (import.meta.env.VITE_META_FACEBOOK_PAGE_ID ?? "").trim());
+  const [appId, setAppId] = useState(() => (import.meta.env["VITE_META_APP_ID"] ?? "").trim());
+  const [appSecret, setAppSecret] = useState(() => (import.meta.env["VITE_META_APP_SECRET"] ?? "").trim());
+  const [instagramPageId, setInstagramPageId] = useState(() => (import.meta.env["VITE_META_INSTAGRAM_PAGE_ID"] ?? "").trim());
+  const [facebookPageId, setFacebookPageId] = useState(() => (import.meta.env["VITE_META_FACEBOOK_PAGE_ID"] ?? "").trim());
   const [oauthBusy, setOauthBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [verifyBusy, setVerifyBusy] = useState(false);
@@ -126,6 +126,7 @@ export function MetaSocialRoute() {
   useEffect(syncPlatform, [platform, format, facebookPageId]);
 
   async function autoFillCaption() {
+    if (!article) return;
     const base = article.excerpt || article.subtitle || "Confira mais detalhes no Portal O Laranja.";
     const draft = `${article.title}\n${base}\n\n#PortalOLaranja ${article.category.replace(/\s+/g, "")} #NovaIguaçu`;
     setCaption(draft);
@@ -176,6 +177,7 @@ export function MetaSocialRoute() {
   }
 
   async function publish() {
+    if (!article) return;
     setBusy(true);
     try {
       const art = await generateOne({

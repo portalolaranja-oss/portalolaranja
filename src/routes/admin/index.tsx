@@ -25,7 +25,13 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
-    meta: [{ title: "Visão geral — Painel O Laranja" }],
+    meta: [{ title: "Visão geral — Painel O Laranja" },
+      { name: "description", content: "Gerencie index no painel do Portal O Laranja." },
+      { property: "og:title", content: "Visão geral — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie index no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: Overview,
 });

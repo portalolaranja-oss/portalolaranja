@@ -118,7 +118,7 @@ export function LotteryWidget() {
         </div>
       ) : (
         <div className="space-y-3">
-          {results.slice(0, 4).map((r) => (
+          {(results ?? []).slice(0, 4).map((r) => (
             <div key={`${r.game}-${r.contest}`} className="border border-border rounded-xl p-3 bg-surface">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-xs font-bold uppercase tracking-wide text-primary">{r.name}</p>
@@ -140,8 +140,8 @@ export function LotteryWidget() {
               </div>
             </div>
           ))}
-          {results.length > 4 && (
-            <p className="text-[10px] text-muted-foreground text-right">+ {results.length - 4} resultado(ns) disponível(is)</p>
+          {(results?.length ?? 0) > 4 && (
+            <p className="text-[10px] text-muted-foreground text-right">+ {(results?.length ?? 0) - 4} resultado(ns) disponível(is)</p>
           )}
         </div>
       )}
@@ -225,22 +225,17 @@ export function SportsWidget() {
         </div>
       ) : (
         <ul className="space-y-3">
-          {articles.slice(0, 5).map((a) => (
+          {(articles ?? []).slice(0, 5).map((a) => (
             <li key={a.url} className="border-l-2 border-primary pl-3">
               <div className="flex items-center justify-between gap-2">
-                <Link
-                  to={a.url.startsWith("/") ? a.url : undefined}
-                  className={a.url.startsWith("/") ? undefined : undefined}
-                  onClick={(e) => {
-                    if (!a.url.startsWith("/")) {
-                      e.preventDefault();
-                      window.open(a.url, "_blank", "noopener,noreferrer");
-                    }
-                  }}
+                <a
+                  href={a.url}
+                  target={a.url.startsWith("/") ? undefined : "_blank"}
+                  rel={a.url.startsWith("/") ? undefined : "noopener noreferrer"}
                   className="line-clamp-2 text-sm font-semibold hover:text-primary"
                 >
                   {a.title}
-                </Link>
+                </a>
                 {a.category && (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-primary">{a.category}</span>
                 )}

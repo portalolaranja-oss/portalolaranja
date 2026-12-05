@@ -36,7 +36,13 @@ import {
 
 export const Route = createFileRoute("/admin/loterias")({
   head: () => ({
-    meta: [{ title: "Loterias — Painel O Laranja" }],
+    meta: [{ title: "Loterias — Painel O Laranja" },
+      { name: "description", content: "Gerencie loterias no painel do Portal O Laranja." },
+      { property: "og:title", content: "Loterias — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie loterias no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: LotteriesAdmin,
 });

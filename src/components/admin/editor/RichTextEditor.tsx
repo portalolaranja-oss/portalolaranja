@@ -90,11 +90,10 @@ export function RichTextEditor({
       const url = window.prompt("URL do link:", "https://");
       if (url) document.execCommand("createLink", false, url);
     } else if (command === "image") {
-      if (onInsertImage) {
-        onInsertImage();
-      } else {
-        const url = window.prompt("URL da imagem:", "https://");
-        if (url) document.execCommand("insertImage", false, url);
+      const url = window.prompt("URL da imagem:", "https://");
+      if (url) {
+        if (onInsertImage) onInsertImage(url);
+        else document.execCommand("insertImage", false, url);
       }
     } else {
       document.execCommand(command, false, arg);

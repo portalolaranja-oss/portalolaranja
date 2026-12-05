@@ -11,7 +11,8 @@ import { CategoryTag } from "@/components/portal/NewsCard";
 import { Button } from "@/components/ui/button";
 
 export function CategoryPage({ name, articles }: { name: string; articles: Article[] }) {
-  if (articles.length === 0) {
+  const [featured, ...rest] = articles;
+  if (!featured) {
     return (
       <PageLayout breadcrumb={`Home › ${name}`}>
         <div className="mx-auto max-w-md rounded-2xl border border-border bg-card p-10 text-center shadow-card">
@@ -27,8 +28,6 @@ export function CategoryPage({ name, articles }: { name: string; articles: Artic
       </PageLayout>
     );
   }
-
-  const [featured, ...rest] = articles;
 
   return (
     <PageLayout breadcrumb={`Home › ${name}`}>

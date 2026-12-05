@@ -19,7 +19,7 @@ export function SiteHeader() {
         </Link>
         <div className="flex items-center gap-1">
           <div className="hidden md:block"><SocialLinks /></div>
-          <Button variant="ghost" size="icon" asChild aria-label="Pesquisar"><Link to="/pesquisa"><Search /></Link></Button>
+          <Button variant="ghost" size="icon" asChild aria-label="Pesquisar"><Link to="/pesquisa" search={{ q: undefined, categoria: undefined }}><Search /></Link></Button>
         </div>
       </div>
       <nav className={`${open ? "block" : "hidden"} border-t border-border lg:block`}>

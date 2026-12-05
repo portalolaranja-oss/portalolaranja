@@ -7,7 +7,13 @@ import { WEATHER_CITY } from "@/lib/weather";
 
 export const Route = createFileRoute("/clima")({
   head: () => ({
-    meta: [{ title: "Clima em Nova Iguaçu — Portal O Laranja" }],
+    meta: [{ title: "Clima em Nova Iguaçu — Portal O Laranja" },
+      { name: "description", content: "Acompanhe o clima e a previsão do tempo em Nova Iguaçu no Portal O Laranja." },
+      { property: "og:title", content: "Clima em Nova Iguaçu — Portal O Laranja" },
+      { property: "og:description", content: "Acompanhe o clima e a previsão do tempo em Nova Iguaçu no Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: WeatherPage,
 });

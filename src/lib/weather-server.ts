@@ -7,6 +7,7 @@
 // `VITE_CLIMATEMPO_API_KEY`.
 
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 
 export interface WeatherConfigInput {
   provider?: "climatempo" | "open-meteo";
@@ -19,9 +20,13 @@ export interface WeatherConfigResult {
   savedAt: string;
 }
 
-export const saveWeatherConfig = createServerFn({ method: "POST" }).handler(
-  async (request) => {
-    const body = (await request.json()) as WeatherConfigInput | null;
+export const saveWeatherConfig = createServerFn({ method: "POST" })
+  .inputValidator(z.object({
+    provider: z.enum(["climatempo", "open-meteo"]).optional(),
+    climatempoKey: z.string().optional(),
+  }))
+  .handler(
+  async ({ data: body }) => {
     const provider: WeatherConfigResult["provider"] =
       body?.provider === "climatempo" ? "climatempo" : "open-meteo";
     const climatempoKey = (body?.climatempoKey ?? "").trim();

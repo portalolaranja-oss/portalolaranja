@@ -9,7 +9,13 @@ import { adminSessionAsync, adminSignInAsync } from "@/lib/admin-auth";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
-    meta: [{ title: "Login — Painel O Laranja" }],
+    meta: [{ title: "Login — Painel O Laranja" },
+      { name: "description", content: "Gerencie login no painel do Portal O Laranja." },
+      { property: "og:title", content: "Login — Painel O Laranja" },
+      { property: "og:description", content: "Gerencie login no painel do Portal O Laranja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: Login,
 });

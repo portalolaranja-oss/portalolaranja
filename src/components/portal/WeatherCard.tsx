@@ -10,7 +10,7 @@ import {
   CloudSnow,
   CloudSun,
   Droplets,
-  Fog,
+  CloudFog,
   RefreshCw,
   Sun,
   Wind,
@@ -40,7 +40,7 @@ function WeatherIcon({ code, className = "h-5 w-5" }: { code: string; className?
     case "snow":
       return <CloudSnow className={className} />;
     case "fog":
-      return <Fog className={className} />;
+      return <CloudFog className={className} />;
     case "thunder":
       return <Zap className={className} />;
     default:

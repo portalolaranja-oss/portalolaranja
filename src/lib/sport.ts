@@ -58,7 +58,7 @@ function makeId(): string {
 
 export function sportCategory(title: string, summary?: string): string | undefined {
   const text = `${title} ${summary ?? ""}`.toLowerCase();
-  const teams = [
+  const teams: [string, string[]][] = [
     ["Flamengo", ["flamengo", "mengão", "mengao"]],
     ["Fluminense", ["fluminense", "flu"]],
     ["Vasco", ["vasco", "gigante da colina"]],
@@ -105,8 +105,9 @@ export function addSportSource(source: Omit<SportSource, "id">): SportSource {
 export function updateSportSource(id: string, patch: Partial<SportSource>): boolean {
   const sources = getConfiguredSportSources();
   const idx = sources.findIndex((s) => s.id === id);
-  if (idx < 0) return false;
-  sources[idx] = { ...sources[idx], ...patch };
+  const source = sources[idx];
+  if (!source) return false;
+  sources[idx] = { ...source, ...patch };
   saveSportSources(sources);
   return true;
 }
@@ -122,8 +123,9 @@ export function removeSportSource(id: string): boolean {
 export function toggleSportSource(id: string): boolean {
   const sources = getConfiguredSportSources();
   const idx = sources.findIndex((s) => s.id === id);
-  if (idx < 0) return false;
-  sources[idx] = { ...sources[idx], active: !sources[idx].active };
+  const source = sources[idx];
+  if (!source) return false;
+  sources[idx] = { ...source, active: !source.active };
   saveSportSources(sources);
   return true;
 }
@@ -163,7 +165,7 @@ async function fetchText(url: string, apiKey?: string): Promise<string> {
   return res.text();
 }
 
-function parseRss(xml: string): { title?: string; items: { title?: string; link?: string; pubDate?: string; description?: string; "media:thumbnail"?: { "@url"?: string }; enclosure?: { "@url"?: string } }[] } {
+function parseRss(xml: string) {
   // Parser simples de RSS sem dependências externas.
   const items: { title?: string; link?: string; pubDate?: string; description?: string; image?: string }[] = [];
   const itemBlocks = xml.split(/<item\b[^>]*>/i).slice(1);
@@ -177,11 +179,11 @@ function parseRss(xml: string): { title?: string; items: { title?: string; link?
     const mediaThumb = extractTag(content, "media:thumbnail")?.match(/url=["']([^"']+)["']/)?.[1];
     const enclosure = content.match(/<enclosure[^>]*url=["']([^"']+)["']/)?.[1];
     items.push({
-      title: title?.trim(),
-      link: link?.trim(),
-      pubDate: pubDate?.trim(),
-      description: description?.trim(),
-      image: mediaThumb || enclosure,
+      ...(title ? { title: title.trim() } : {}),
+      ...(link ? { link: link.trim() } : {}),
+      ...(pubDate ? { pubDate: pubDate.trim() } : {}),
+      ...(description ? { description: description.trim() } : {}),
+      ...(mediaThumb || enclosure ? { image: mediaThumb || enclosure || "" } : {}),
     });
   }
   return { items };
@@ -236,13 +238,7 @@ export async function fetchSportArticles(): Promise<SportArticle[]> {
         }
       } else {
         const feed = parseRss(text);
-        parsed = feed.items.map((i) => ({
-          title: i.title,
-          link: i.link,
-          pubDate: i.pubDate,
-          description: i.description,
-          image: i.image,
-        }));
+        parsed = feed.items;
       }
 
       for (const p of parsed) {
@@ -250,13 +246,13 @@ export async function fetchSportArticles(): Promise<SportArticle[]> {
         articles.push({
           id: makeId(),
           title: p.title,
-          summary: p.description,
+          ...(p.description ? { summary: p.description } : {}),
           url: p.link,
-          image: p.image,
+          ...(p.image ? { image: p.image } : {}),
           publishedAt: isoFromRssDate(p.pubDate),
           source: source.name,
           sourceUrl: source.url,
-          category: sportCategory(p.title, p.description),
+          ...(sportCategory(p.title, p.description) ? { category: sportCategory(p.title, p.description) ?? "" } : {}),
         });
       }
     } catch (e) {
@@ -297,7 +293,7 @@ export function sportStatus(): SportStatus {
         ? "Notícias esportivas disponíveis (fontes RSS/API autorizadas)."
         : "Notícias esportivas temporariamente indisponíveis."
       : "Nenhuma fonte esportiva configurada no painel. Configure em /admin/esportes.",
-    updatedAt: cached?.[0]?.publishedAt,
+    ...(cached?.[0]?.publishedAt ? { updatedAt: cached[0].publishedAt } : {}),
     sources,
   };
 }

@@ -102,8 +102,9 @@ export function addLotterySource(source: Omit<LotterySource, "id">): LotterySour
 export function updateLotterySource(id: string, patch: Partial<LotterySource>): boolean {
   const sources = getConfiguredLotterySources();
   const idx = sources.findIndex((s) => s.id === id);
-  if (idx < 0) return false;
-  sources[idx] = { ...sources[idx], ...patch };
+  const source = sources[idx];
+  if (!source) return false;
+  sources[idx] = { ...source, ...patch };
   saveLotterySources(sources);
   return true;
 }
@@ -119,8 +120,9 @@ export function removeLotterySource(id: string): boolean {
 export function toggleLotterySource(id: string): boolean {
   const sources = getConfiguredLotterySources();
   const idx = sources.findIndex((s) => s.id === id);
-  if (idx < 0) return false;
-  sources[idx] = { ...sources[idx], active: !sources[idx].active };
+  const source = sources[idx];
+  if (!source) return false;
+  sources[idx] = { ...source, active: !source.active };
   saveLotterySources(sources);
   return true;
 }
@@ -220,13 +222,13 @@ function parseLotterySource(source: LotterySource, data: unknown): LotteryResult
   if (!Array.isArray(arr)) return [];
 
   return arr
-    .map((item: any) => {
+    .map((item: any): LotteryResult | null => {
       const game: LotteryGame = item.game ?? source.games[0] ?? "mega-sena";
       const numbers: number[] = Array.isArray(item.numbers)
-        ? item.numbers.map((n: unknown) => Number(n)).filter((n) => Number.isFinite(n))
+        ? item.numbers.map((n: unknown) => Number(n)).filter((n: number) => Number.isFinite(n))
         : [];
       const extraNumbers: number[] | undefined = Array.isArray(item.extraNumbers)
-        ? item.extraNumbers.map((n: unknown) => Number(n)).filter((n) => Number.isFinite(n))
+        ? item.extraNumbers.map((n: unknown) => Number(n)).filter((n: number) => Number.isFinite(n))
         : undefined;
       if (!item.contest || numbers.length === 0) return null;
       return {
@@ -235,8 +237,8 @@ function parseLotterySource(source: LotterySource, data: unknown): LotteryResult
         contest: String(item.contest),
         date: item.date ?? nowIso(),
         numbers,
-        extraNumbers,
-        prize: item.prize ?? undefined,
+        ...(extraNumbers ? { extraNumbers } : {}),
+        ...(item.prize != null ? { prize: String(item.prize) } : {}),
         source: item.source ?? source.name,
         updatedAt: item.updatedAt ?? nowIso(),
       };
@@ -256,7 +258,7 @@ export function lotteryStatus(): LotteryStatus {
         ? "Resultados das loterias disponíveis (fonte autorizada)."
         : "Resultados das loterias temporariamente indisponíveis."
       : "Nenhuma fonte de loteria configurada no painel. Configure em /admin/loterias.",
-    updatedAt: cached?.[0]?.updatedAt,
+    ...(cached?.[0]?.updatedAt ? { updatedAt: cached[0].updatedAt } : {}),
     sources,
   };
 }
