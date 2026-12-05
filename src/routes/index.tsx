@@ -5,12 +5,12 @@ import { SiteFooter } from "@/components/portal/SiteFooter";
 import { BreakingTicker, SectionTitle } from "@/components/portal/SectionTitle";
 import { MainHeadline, SecondaryHeadline } from "@/components/portal/Headlines";
 import { FeedPost } from "@/components/portal/FeedPost";
-import { AdBanner } from "@/components/portal/AdBanner";
 import { LatestWidget, LotteryWidget, MostReadWidget, SportsWidget, WeatherWidget } from "@/components/portal/Widgets";
 import { WeatherCard } from "@/components/portal/WeatherCard";
+import { AdSlot } from "@/components/portal/AdSlot";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
-import { demoAds, demoArticles, type Article } from "@/data/demo";
+import { demoArticles, type Article } from "@/data/demo";
 import { getPortalArticles } from "@/lib/news";
 
 export const Route = createFileRoute("/")({
@@ -71,7 +71,7 @@ function Index() {
               {feed.map((a, i) => (
                 <Fragment key={a.id}>
                   <FeedPost article={a} />
-                  {i === AD_AFTER - 1 && <AdBanner ad={demoAds.central} />}
+                  {i === AD_AFTER - 1 && <AdSlot position="home-central" variant="horizontal" />}
                 </Fragment>
               ))}
             </div>
@@ -81,7 +81,7 @@ function Index() {
             <div className="hidden lg:block"><WeatherWidget /></div>
             <MostReadWidget articles={articles} />
             <div className="hidden lg:block"><LatestWidget articles={articles} /></div>
-            <AdBanner ad={demoAds.sidebar} variant="square" />
+            <AdSlot position="home-sidebar" variant="square" />
           </aside>
         </div>
 

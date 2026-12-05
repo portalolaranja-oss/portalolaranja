@@ -4,9 +4,43 @@ import { Button } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
 import { type Article, formatDate } from "@/data/demo";
 import { articleLink } from "@/lib/links";
-import { AdBanner } from "@/components/portal/AdBanner";
+import { AdSlot } from "@/components/portal/AdSlot";
 import { CategoryTag } from "@/components/portal/NewsCard";
 import { toast } from "sonner";
+
+function newsArticleSchema(article: Article) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.excerpt,
+    image: article.image ? [article.image] : undefined,
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    author: {
+      "@type": "Person",
+      name: article.author || "Redação O Laranja",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Portal O Laranja",
+      logo: {
+        "@type": "ImageObject",
+        url: brand.logo,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": typeof window !== "undefined" ? window.location.href : articleLink(article.slug),
+    },
+    articleSection: article.category,
+    sourceOrganization: {
+      "@type": "Organization",
+      name: "Portal O Laranja",
+      url: "https://portalolaranja.com.br",
+    },
+  };
+}
 
 interface ShareLinks {
   article: Article;
@@ -118,6 +152,10 @@ export function ArticlePageContent({ article, all }: { article: Article; all: Ar
 
   return (
     <div className="mx-auto max-w-3xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleSchema(article)) }}
+      />
       <header className="mb-8 space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <CategoryTag solid>{article.category}</CategoryTag>
@@ -157,7 +195,11 @@ export function ArticlePageContent({ article, all }: { article: Article; all: Ar
       </div>
 
       <div className="my-10">
-        <AdBanner ad={{ id: "ad-article", advertiser: "Espaço publicitário", title: "Sua marca aqui — anuncie no Portal O Laranja", href: "#" }} variant="square" />
+        <AdSlot position="article-top" variant="square" />
+      </div>
+
+      <div className="my-10">
+        <AdSlot position="article-bottom" variant="square" />
       </div>
 
       <RelatedArticles articles={all} current={article} />

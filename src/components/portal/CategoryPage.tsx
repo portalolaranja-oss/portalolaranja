@@ -6,7 +6,7 @@ import { articleLink } from "@/lib/links";
 import { SearchX, Newspaper } from "lucide-react";
 import { PageLayout } from "@/components/portal/PageLayout";
 import { SectionTitle } from "@/components/portal/SectionTitle";
-import { AdBanner } from "@/components/portal/AdBanner";
+import { AdSlot } from "@/components/portal/AdSlot";
 import { CategoryTag } from "@/components/portal/NewsCard";
 import { Button } from "@/components/ui/button";
 
@@ -91,7 +91,7 @@ export function CategoryPage({ name, articles }: { name: string; articles: Artic
       )}
 
       <div className="mt-10">
-        <AdBanner ad={{ id: "ad-cat", advertiser: "Espaço publicitário", title: "Sua marca aqui — fale com toda a Baixada", href: "#" }} />
+        <AdSlot position="article-top" variant="square" />
       </div>
     </PageLayout>
   );

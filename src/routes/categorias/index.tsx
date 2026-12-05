@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { BrandPage } from "@/components/portal/BrandPage";
-import { AdBanner } from "@/components/portal/AdBanner";
+import { AdSlot } from "@/components/portal/AdSlot";
 import { demoArticles } from "@/data/demo";
 
 export const Route = createFileRoute("/categorias/")({
@@ -50,7 +50,7 @@ function CategoriesIndex() {
       </div>
 
       <div className="mt-10">
-        <AdBanner ad={{ id: "ad-cat-index", advertiser: "Espaço publicitário", title: "Anuncie em todas as editorias", href: "#" }} />
+        <AdSlot position="article-top" variant="square" />
       </div>
     </BrandPage>
   );

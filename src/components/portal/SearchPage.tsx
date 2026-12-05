@@ -8,7 +8,7 @@ import { demoArticles, type Article } from "@/data/demo";
 import { getPortalArticles } from "@/lib/news";
 import { PageLayout } from "@/components/portal/PageLayout";
 import { SectionTitle } from "@/components/portal/SectionTitle";
-import { AdBanner } from "@/components/portal/AdBanner";
+import { AdSlot } from "@/components/portal/AdSlot";
 import { CategoryTag } from "@/components/portal/NewsCard";
 import { articleLink, categoryPath } from "@/lib/links";
 
@@ -119,7 +119,7 @@ export function SearchPage() {
       )}
 
       <div className="mt-10">
-        <AdBanner ad={{ id: "ad-search", advertiser: "Espaço publicitário", title: "Anuncie na busca do Portal O Laranja", href: "#" }} />
+        <AdSlot position="article-top" variant="square" />
       </div>
     </PageLayout>
   );

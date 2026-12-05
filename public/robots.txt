@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Sitemap do Portal O Laranja (atualize com as URLs das notícias publicadas).
+Sitemap: https://portalolaranja.com.br/sitemap.xml

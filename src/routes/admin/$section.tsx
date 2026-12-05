@@ -63,6 +63,12 @@ function Section() {
     return null;
   }
 
+  // Idem para o gerenciador de publicidade (rota estática /admin/publicidade).
+  if (section === "publicidade") {
+    navigate({ to: "/admin/publicidade", replace: true });
+    return null;
+  }
+
   // Editor completo (criar ou editar) — usa Supabase (ou fallback local).
   if (editorOpen) {
     const pending = mode.view === "editor" ? null : takePendingArticle();

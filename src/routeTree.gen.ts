@@ -19,6 +19,7 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminRedesRouteImport } from './routes/admin/redes'
 import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
 import { Route as AdminLotteriesRouteImport } from './routes/admin/loterias'
+import { Route as AdminPublicidadeRouteImport } from './routes/admin/publicidade'
 import { Route as AdminSportsRouteImport } from './routes/admin/esportes'
 import { Route as CategoriasIndexRouteImport } from './routes/categorias/index'
 import { Route as CategoriasNameRouteImport } from './routes/categorias/$name'
@@ -64,6 +65,11 @@ const AdminRedesRoute = AdminRedesRouteImport.update({
   path: '/admin/redes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPublicidadeRoute = AdminPublicidadeRouteImport.update({
+  id: '/admin/publicidade',
+  path: '/admin/publicidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTemplatesRoute = AdminTemplatesRouteImport.update({
   id: '/admin/templates',
   path: '/admin/templates',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/publicidade': typeof AdminPublicidadeRoute
   '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/admin/redes'
     | '/admin/templates'
     | '/admin/loterias'
+    | '/admin/publicidade'
     | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/admin/redes'
     | '/admin/templates'
     | '/admin/loterias'
+    | '/admin/publicidade'
     | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/admin/redes'
     | '/admin/templates'
     | '/admin/loterias'
+    | '/admin/publicidade'
     | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   AdminRedesRoute: typeof AdminRedesRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
   AdminLotteriesRoute: typeof AdminLotteriesRoute
+  AdminPublicidadeRoute: typeof AdminPublicidadeRoute
   AdminSportsRoute: typeof AdminSportsRoute
   CategoriasNameRoute: typeof CategoriasNameRoute
   NoticiaSlugRoute: typeof NoticiaSlugRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRedesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/publicidade': {
+      id: '/admin/publicidade'
+      path: '/admin/publicidade'
+      fullPath: '/admin/publicidade'
+      preLoaderRoute: typeof AdminPublicidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/templates': {
       id: '/admin/templates'
       path: '/admin/templates'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRedesRoute: AdminRedesRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
   AdminLotteriesRoute: AdminLotteriesRoute,
+  AdminPublicidadeRoute: AdminPublicidadeRoute,
   AdminSportsRoute: AdminSportsRoute,
   CategoriasNameRoute: CategoriasNameRoute,
   NoticiaSlugRoute: NoticiaSlugRoute,

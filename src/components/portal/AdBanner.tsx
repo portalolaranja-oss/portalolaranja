@@ -1,14 +1,27 @@
 import type { Ad } from "@/data/demo";
 import { brand } from "@/lib/brand";
+import { recordClick } from "@/lib/ads";
 
-/** Banner publicitário. Recebe dados de um anúncio (futuramente vindo do painel). */
-export function AdBanner({ ad, variant = "horizontal" }: { ad: Ad; variant?: "horizontal" | "square" }) {
+/** Banner publicitário. Registra clique ao navegar. */
+export function AdBanner({
+  ad,
+  variant = "horizontal",
+}: {
+  ad: Ad;
+  variant?: "horizontal" | "square";
+}) {
   const external = ad.href.startsWith("http");
+
+  function handleClick() {
+    recordClick(ad.id);
+  }
+
   return (
     <aside aria-label="Publicidade" className="space-y-1.5">
       <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Publicidade</p>
       <a
         href={ad.href}
+        onClick={handleClick}
         {...(external ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
         className={`group relative block overflow-hidden rounded-2xl border border-border bg-ink shadow-card transition-colors hover:border-primary/50 ${variant === "horizontal" ? "min-h-36 md:aspect-[16/5]" : "aspect-square"}`}
       >
