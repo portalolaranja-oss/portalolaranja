@@ -14,6 +14,8 @@ import {
   Users,
   Settings,
   CloudSun,
+  Ticket,
+  Trophy,
   LogOut,
   X,
 } from "lucide-react";
@@ -32,6 +34,8 @@ export const adminMenu = [
   { label: "RSS e integrações", to: "/admin/rss", icon: Rss },
   { label: "Redes sociais", to: "/admin/redes", icon: Share },
   { label: "Clima", to: "/admin/clima", icon: CloudSun },
+  { label: "Loterias", to: "/admin/loterias", icon: Ticket },
+  { label: "Esportes", to: "/admin/esportes", icon: Trophy },
   { label: "Categorias", to: "/admin/categorias", icon: FolderTree },
   { label: "Usuários", to: "/admin/usuarios", icon: Users },
   { label: "Configurações", to: "/admin/configuracoes", icon: Settings },

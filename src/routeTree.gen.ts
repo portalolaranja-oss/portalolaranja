@@ -18,6 +18,8 @@ import { Route as AdminClimaRouteImport } from './routes/admin/clima'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminRedesRouteImport } from './routes/admin/redes'
 import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
+import { Route as AdminLotteriesRouteImport } from './routes/admin/loterias'
+import { Route as AdminSportsRouteImport } from './routes/admin/esportes'
 import { Route as CategoriasIndexRouteImport } from './routes/categorias/index'
 import { Route as CategoriasNameRouteImport } from './routes/categorias/$name'
 import { Route as NoticiaSlugRouteImport } from './routes/noticia/$slug'
@@ -67,6 +69,16 @@ const AdminTemplatesRoute = AdminTemplatesRouteImport.update({
   path: '/admin/templates',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLotteriesRoute = AdminLotteriesRouteImport.update({
+  id: '/admin/loterias',
+  path: '/admin/loterias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSportsRoute = AdminSportsRouteImport.update({
+  id: '/admin/esportes',
+  path: '/admin/esportes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriasIndexRoute = CategoriasIndexRouteImport.update({
   id: '/categorias/',
   path: '/categorias/',
@@ -92,6 +104,8 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
+  '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -106,6 +120,8 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
+  '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -121,6 +137,8 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/redes': typeof AdminRedesRoute
   '/admin/templates': typeof AdminTemplatesRoute
+  '/admin/loterias': typeof AdminLotteriesRoute
+  '/admin/esportes': typeof AdminSportsRoute
   '/categorias/$name': typeof CategoriasNameRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -137,6 +155,8 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/redes'
     | '/admin/templates'
+    | '/admin/loterias'
+    | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin/'
@@ -151,6 +171,8 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/redes'
     | '/admin/templates'
+    | '/admin/loterias'
+    | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin'
@@ -165,6 +187,8 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/redes'
     | '/admin/templates'
+    | '/admin/loterias'
+    | '/admin/esportes'
     | '/categorias/$name'
     | '/noticia/$slug'
     | '/admin/'
@@ -180,6 +204,8 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminRedesRoute: typeof AdminRedesRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
+  AdminLotteriesRoute: typeof AdminLotteriesRoute
+  AdminSportsRoute: typeof AdminSportsRoute
   CategoriasNameRoute: typeof CategoriasNameRoute
   NoticiaSlugRoute: typeof NoticiaSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -251,6 +277,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/loterias': {
+      id: '/admin/loterias'
+      path: '/admin/loterias'
+      fullPath: '/admin/loterias'
+      preLoaderRoute: typeof AdminLotteriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/esportes': {
+      id: '/admin/esportes'
+      path: '/admin/esportes'
+      fullPath: '/admin/esportes'
+      preLoaderRoute: typeof AdminSportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categorias/': {
       id: '/categorias/'
       path: '/categorias'
@@ -284,6 +324,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminRedesRoute: AdminRedesRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
+  AdminLotteriesRoute: AdminLotteriesRoute,
+  AdminSportsRoute: AdminSportsRoute,
   CategoriasNameRoute: CategoriasNameRoute,
   NoticiaSlugRoute: NoticiaSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
